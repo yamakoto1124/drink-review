@@ -1,4 +1,8 @@
 Rails.application.routes.draw do
+  get "post/index"
+  get "post/show"
+  get "post/new"
+  get "post/edit"
   get "posts/index"
   get "posts/show"
   get "posts/new"

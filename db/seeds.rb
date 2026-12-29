@@ -7,3 +7,14 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+# ジャンルの初期データ
+["お茶", "ジュース", "コーヒー", "炭酸"].each do |name|
+  Genre.find_or_create_by!(name: name)
+end
+
+# テスト用ユーザーの作成
+User.find_or_create_by!(email: "test@example.com") do |user|
+  user.name = "テストユーザー"
+  user.password = "password123"
+  user.password_confirmation = "password123"
+end

@@ -10,3 +10,32 @@
   <%= link_to "削除", post_path(@post), data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" } %> |
 <% end %>
 <%= link_to "一覧に戻る", posts_path %>
+
+<hr>
+
+<h3>コメント（<%= @post.post_comments.count %>件）</h3>
+
+<% @post.post_comments.each do |comment| %>
+  <div>
+    <p>
+      <strong><%= comment.user.name %></strong>: <%= comment.body %>
+      <% if user_signed_in? && comment.user == current_user %>
+        <%= link_to "削除", post_post_comment_path(@post, comment),
+                    data: { turbo_method: :delete, turbo_confirm: "コメントを削除しますか？" } %>
+      <% end %>
+    </p>
+  </div>
+<% end %>
+
+<% if user_signed_in? %>
+  <%= form_with model: [@post, @post_comment] do |f| %>
+    <div>
+      <%= f.text_area :body, rows: 3, placeholder: "コメントを入力" %>
+    </div>
+    <div>
+      <%= f.submit "送信する" %>
+    </div>
+  <% end %>
+<% else %>
+  <p>コメントするには<%= link_to "ログイン", new_user_session_path %>してください。</p>
+<% end %>
